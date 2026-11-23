@@ -53,7 +53,33 @@
     <field id="rhosituan"    long_name="in situ density anomaly"        unit="-" grid_ref="grid_T_3D"  />
 
     <!-- CMIP7 specific data definitions -->
+    <!-- workaround to have masked e3t field if using ln_mskland = .false. -->
+    <field id="e3t_wet" grid_ref="grid_T_3D" detect_missing_value="true"> toce == 0 ? 0/0 : e3t </field>
+
+    <!-- single levels -->
+    <!-- 100m -->
+    <field id="sinkR6n_lev_100" field_ref="sinkR6n" unit="mmol N/m2/day" grid_ref="grid_T_lev_100"  detect_missing_value="true" />
+    <field id="sinkR6p_lev_100" field_ref="sinkR6p" unit="mmol P/m2/day" grid_ref="grid_T_lev_100"  detect_missing_value="true" />
+    <!-- 200m -->
     <field id="toce_lev_200" field_ref="toce"   unit="degree_C" grid_ref="grid_T_op20bar"  detect_missing_value="true" />
+    <field id="O2o_lev_200"  field_ref="O2o"    grid_ref="grid_T_op20bar"  detect_missing_value="true" />
+    <field id="pH_lev_200"   field_ref="pH"     grid_ref="grid_T_op20bar"  detect_missing_value="true" />
+    <field id="P1c_lev_200"  field_ref="P1c"    grid_ref="grid_T_op20bar"  detect_missing_value="true" />
+    <field id="P2c_lev_200"  field_ref="P2c"    grid_ref="grid_T_op20bar"  detect_missing_value="true" />
+
+    <!-- vertical operations : ln_mskland = .true.-->
+
+    <!-- minimum -->
+    <field id="O2o_vmin"       field_ref="O2o"   grid_ref="grid_T_vmin"       detect_missing_value="true" /> 
+
+    <!-- integral -->
+    <field id="e3t_vsum"       field_ref="e3t"   unit="m"   grid_ref="grid_T_vsum"  long_name="Water column thickness" detect_missing_value="true" />
+    <field id="R6c_e3t_vsum"   field_ref="R6c_e3t"          grid_ref="grid_T_vsum"   detect_missing_value="true" />
+
+    <!-- zoom on upper 1000 -->
+    <field id="O2o_e3t_1000"   field_ref="O2o_e3t"   grid_ref="grid_T_zoom_1000"  detect_missing_value="true" /> 
+    <field id="pH_e3t_1000"    field_ref="pH_e3t"    grid_ref="grid_T_zoom_1000"  detect_missing_value="true" /> 
+    <field id="pCO2_e3t_1000"  field_ref="pCO2_e3t"  grid_ref="grid_T_zoom_1000"  detect_missing_value="true" /> 
 
 </field_group>
 
@@ -133,6 +159,11 @@
     <axis axis_ref="deptht_op20bar" />
   </grid>
 
+  <grid id="grid_T_lev_100">
+    <domain domain_ref="grid_T" />
+    <axis axis_ref="deptht_100" />
+  </grid>
+
   <grid id="grid_T_vsum300">
     <domain domain_ref="grid_T"/>
     <scalar>
@@ -154,7 +185,7 @@
     </scalar>
   </grid>
 
-  <grid id="grid_T_vminall">
+  <grid id="grid_T_vmin">
     <domain domain_ref="grid_T"/>
     <scalar>
       <reduce_axis operation="min" />
