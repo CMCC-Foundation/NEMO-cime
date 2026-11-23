@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <!-- $id$ -->
 
-<field_definition level="1" prec="4" operation="average" enabled=".TRUE." default_value="1.e20" > <!-- time step automaticaly defined -->
+<field_definition level="1" prec="4" operation="average" enabled=".TRUE." default_value="1.e20" detect_missing_value="true"> <!-- time step automaticaly defined -->
 
   <!--
       =====================================================================================================
