@@ -59,6 +59,21 @@
     <desc>Activate NEMO passive tracers and ocean biogeochemistry. Valid values are Any combination of: bfm trc obgc(=all)</desc>
   </entry>
 
+  <entry id="OCEAN_NDEP">
+    <type>char</type>
+    <valid_values> 1850_CLIM, 2000_CLIM, hist, scen-h, scen-vl</valid_values>
+    <default_value></default_value>
+    <values match="last">
+      <value compset="1850.*_NEMO"        >1850_CLIM</value>
+      <value compset="2000_CAM.*_NEMO"    >2000_CLIM</value>
+      <value compset="2000_DATM.*_NEMO"   >hist</value>
+      <value compset="20TR.*_NEMO"        >hist</value>
+    </values>
+    <group>build_component_nemo</group>
+    <file>env_run.xml</file>
+    <desc>Select BFM forcing for atmpsheric nitrogen deposition based on the experiment. Valid values are : 1850_CLIM, 2000_CLIM, hist, scen-h, scen-vl</desc>
+  </entry>
+
   <help>
     =========================================
     NEMO naming conventions
