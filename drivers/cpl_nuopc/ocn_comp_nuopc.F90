@@ -57,8 +57,7 @@ module ocn_comp_nuopc
 #endif
 
 #if defined BFM_NEMO
-   use mem,       ONLY: CO2airflux
-   use api_bfm,   ONLY: SEAmask, ZEROS
+   use par_my_trc, ONLY: co2flux_to_atm
 #endif
 
 
@@ -3158,11 +3157,16 @@ contains
    !
    if ( send_co2_to_atm ) then
        WORK(:,:) = c0
-       WORK(:,:) = unpack(CO2airflux,SEAmask(:,:,1),ZEROS(:,:,1))
+       WORK(:,:) = co2flux_to_atm(:,:)
        ! scale from mmolC/m2/day to kgCO2/m^2/s
        WORK(:,:) = WORK(:,:) * mwco2 / 86400._wp * 1e-06
        
        sbuff_sum_co2(:,:) =  sbuff_sum_co2(:,:) + delt*WORK(:,:)
+
+       if (.not. first) then
+          call iom_put('So_fco2_o2x', WORK)
+       endif
+
    endif
 #endif
 
