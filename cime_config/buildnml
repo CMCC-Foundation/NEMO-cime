@@ -277,7 +277,7 @@ def buildnml(case, caseroot, compname):
             bfm_data['DFE_1m_nomask']   = os.path.join(bfm_ic_root, 'ORCA1L75_smooth_DFE_nomask.nc')
             bfm_data['DIC_1y_nomask']   = os.path.join(bfm_ic_root, 'ORCA1L75_glodap2.2016b_DIC_nomask.nc')
             bfm_data['ALK_1y_nomask']   = os.path.join(bfm_ic_root, 'ORCA1L75_glodap2.2016b_ALK_nomask.nc')
-            bfm_data['OBGC_RIVER_LOAD'] = os.path.join(bfm_bc_root, 'tn1v4_gnews2_river_c20261014.nc')
+            bfm_data['OBGC_RIVER_LOAD'] = os.path.join(bfm_bc_root, 'tn1v4_gnews2_river_c20261211.nc')
             bfm_data['DUST_DEPOSITION'] = os.path.join(bfm_bc_root, 'tn1v4_cam_aerosoldep_2000_c20261014.nc')
             bfm_data['bottom_fraction'] = os.path.join(bfm_bc_root, 'ORCA1L75_bottom_fraction.nc')
             if comp_atm == "datm":
@@ -310,8 +310,9 @@ def buildnml(case, caseroot, compname):
             src_file = bfm_data[field]
             if not os.path.exists(src_file):
                 raise RuntimeError("File not found: \n{:s}".format(src_file))
-            elif not os.path.exists(run_file):
-                os.symlink(src_file, run_file)
+            #elif not os.path.exists(run_file):
+            #    os.symlink(src_file, run_file)
+            _simlink_file(src_file, run_file)
             
     # Handle RESTART 
     # set value for timestep and last date
@@ -795,6 +796,12 @@ def _copy_file(filename, src_dir, dest_dir):
     file_src = os.path.join(src_dir, filename)
     file_dest = os.path.join(dest_dir, filename)
     shutil.copy(file_src, file_dest)
+
+def _simlink_file(src_file, dst_file):
+    """ Create symlink using bash ln -sf """
+    cmd = f"ln -sfn {src_file} {dst_file}"
+    rc, out, err = run_cmd(cmd)
+    expect(rc == 0, "Command %s failed rc=%d\nout=%s\nerr=%s" % (cmd, rc, out, err))
 
 ###############################################################################
 
