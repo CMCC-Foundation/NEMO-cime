@@ -677,6 +677,7 @@ CONTAINS
             END_2D
             CALL iom_put( "precip", z2d  )
          ENDIF
+         CALL iom_put("pslv_x2o", pslv_x2o)  ! sea level pressure
          CALL iom_put("co2_x2o", co2_x2o )   ! co2 mixing
 #else
          IF( nn_ice > 0 .OR. ll_opa )   CALL iom_put( "ice_cover", fr_i )   ! ice fraction

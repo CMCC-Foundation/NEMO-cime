@@ -40,9 +40,9 @@
     <field id="soce_e3t_1000"  field_ref="soce_e3t"  unit="1e-3"     grid_ref="grid_T_zoom_1000"  detect_missing_value="true" />
     <field id="toce_e3t_1000"  field_ref="toce_e3t"  unit="degree_C" grid_ref="grid_T_zoom_1000"  detect_missing_value="true" />
 
-    <field id="uocetr_eff_e3u"  long_name="effective ocean transport along i-axis * e3u"  unit="m4/s"  grid_ref="grid_T_3D" > uocetr_eff * e3u </field>
-    <field id="vocetr_eff_e3v"  long_name="effective ocean transport along j-axis * e3v"  unit="m4/s"  grid_ref="grid_T_3D" > vocetr_eff * e3v </field>
-    <field id="wocetr_eff_e3w"  long_name="effective ocean vertical transport * e3w"      unit="m4/s"  grid_ref="grid_T_3D" > wocetr_eff * e3w </field>
+    <field id="uocetr_eff_e3u"  long_name="effective ocean transport along i-axis * e3u"  unit="m4/s"  grid_ref="grid_U_3D" > uocetr_eff * e3u </field>
+    <field id="vocetr_eff_e3v"  long_name="effective ocean transport along j-axis * e3v"  unit="m4/s"  grid_ref="grid_V_3D" > vocetr_eff * e3v </field>
+    <field id="wocetr_eff_e3w"  long_name="effective ocean vertical transport * e3w"      unit="m4/s"  grid_ref="grid_W_3D" > wocetr_eff * e3w </field>
 
     <field id="14d"  long_name="Depth of 14C isotherm"  standard_name="depth_of_isosurface_of_sea_water_potential_temperature" unit="m" />
     <field id="17d"  long_name="Depth of 17C isotherm"  standard_name="depth_of_isosurface_of_sea_water_potential_temperature" unit="m" />
@@ -114,6 +114,7 @@
     <field id="So_qflux_o2x" long_name="Sea ice freezing/melting potential (to the coupler)"          unit="W/m2"  />
     <field id="So_fco2_o2x"  long_name="Sea surface co2 flux (on T-points, to the coupler when CO2C)" unit='kgCO2/m^2/s'/>
     <field id="co2_x2o"      long_name="atmospheric CO2 mixing ratio from Coupler"                    unit="kg/kg" />
+    <field id="pslv_x2o"     long_name="Sea level pressure from Coupler"                              unit="Pa" />
 
   </field_group>
 
