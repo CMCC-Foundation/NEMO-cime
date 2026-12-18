@@ -2248,37 +2248,37 @@ contains
     ioff_x2o(:,:) = ioff_x2o(:,:)*tmask(:,:,1)
     !roff_x2o = MAX(roff_x2o, 0.0_wp)
     !ioff_x2o = MAX(ioff_x2o, 0.0_wp)
-    if (ANY(roff_x2o(:,:) < c0)) then
-       n = 0
-       do j=Njs0,Nje0
-          do i=Nis0,Nie0
-             n = n+1
-             if (tmask(i,j,1)==1 .and. roff_x2o(i,j) < c0) then
-                !write(numout,*)'ERROR: j,i,roff_x2o, foxx_rofl = ',&
-                write(numout,*)'WARING: NEGATIVE LIQUID RUNOFF: j,i,roff_x2o,foxx_rofl = ',&
-                     j,i,roff_x2o(i,j),foxx_rofl(n)
-             end if
-          enddo
-       enddo
-       !call shr_sys_abort('(set_surface_forcing) ERROR: roff_x2o is negative')
-    endif
+    !if (ANY(roff_x2o(:,:) < c0)) then
+    !   n = 0
+    !   do j=Njs0,Nje0
+    !      do i=Nis0,Nie0
+    !         n = n+1
+    !         if (tmask(i,j,1)==1 .and. roff_x2o(i,j) < c0) then
+    !            !write(numout,*)'ERROR: j,i,roff_x2o, foxx_rofl = ',&
+    !            write(numout,*)'WARING: NEGATIVE LIQUID RUNOFF: j,i,roff_x2o,foxx_rofl = ',&
+    !                 j,i,roff_x2o(i,j),foxx_rofl(n)
+    !         end if
+    !      enddo
+    !   enddo
+    !   !call shr_sys_abort('(set_surface_forcing) ERROR: roff_x2o is negative')
+    !endif
 
-    if (ANY(ioff_x2o(:,:) < c0)) then
-       n = 0
-       do j=Njs0,Nje0
-          do i=Nis0,Nie0
-             n = n+1
-             if (tmask(i,j,1)==1 .and. ioff_x2o(i,j) < c0) then
-                write(numout,*)'WARNING: NEGATIVE ICE RUNOFF:j,i,ioff_x2o,foxx_rofi = ',&
-                     j,i,ioff_x2o(i,j),foxx_rofi(n)
-             end if
-          enddo
-       enddo
-       !call shr_sys_abort('(set_surface_forcing) ERROR: ioff_x2o is negative')
-       !where (ioff_x2o(:,:)<c0)
-       !  ioff_x2o(:,:) = c0
-       !end where
-    endif
+    !if (ANY(ioff_x2o(:,:) < c0)) then
+    !   n = 0
+    !   do j=Njs0,Nje0
+    !      do i=Nis0,Nie0
+    !         n = n+1
+    !         if (tmask(i,j,1)==1 .and. ioff_x2o(i,j) < c0) then
+    !            write(numout,*)'WARNING: NEGATIVE ICE RUNOFF:j,i,ioff_x2o,foxx_rofi = ',&
+    !                 j,i,ioff_x2o(i,j),foxx_rofi(n)
+    !         end if
+    !      enddo
+    !   enddo
+    !   !call shr_sys_abort('(set_surface_forcing) ERROR: ioff_x2o is negative')
+    !   !where (ioff_x2o(:,:)<c0)
+    !   !  ioff_x2o(:,:) = c0
+    !   !end where
+    !endif
 
     !-----------------------------------------------------------------------
     ! CO2 from atm
