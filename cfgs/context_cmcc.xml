@@ -56,6 +56,9 @@
     <!-- workaround to have masked e3t field if using ln_mskland = .false. -->
     <field id="e3t_wet" grid_ref="grid_T_3D" detect_missing_value="true"> toce == 0 ? 0/0 : e3t </field>
 
+    <!-- 3D Fields -->
+    <field id="CO3_ERHO_e3t" long_name="CO3_ERHO_e3t" unit="umol/m3"> CO3 * ERHO * e3t </field>
+
     <!-- single levels -->
     <!-- 100m -->
     <field id="sinkR6n_lev_100" field_ref="sinkR6n" unit="mmol N/m2/day" grid_ref="grid_T_lev_100"  detect_missing_value="true" />
