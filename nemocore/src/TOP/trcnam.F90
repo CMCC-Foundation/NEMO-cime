@@ -62,16 +62,12 @@ CONTAINS
       !
       !
       IF(lwp) THEN                   ! control print
+         WRITE(numout,*)
          IF( ln_rsttr ) THEN
-            WRITE(numout,*)
             WRITE(numout,*) '   ==>>>   Read a restart file for passive tracer : ', TRIM( cn_trcrst_in )
-         ENDIF
-         IF( ln_trcdta .AND. .NOT.ln_rsttr ) THEN
-            WRITE(numout,*)
+         ELSE IF( ln_trcdta ) THEN
             WRITE(numout,*) '   ==>>>   Some of the passive tracers are initialised from climatologies '
-         ENDIF
-         IF( .NOT.ln_trcdta ) THEN
-            WRITE(numout,*)
+         ELSE
             WRITE(numout,*) '   ==>>>   All the passive tracers are initialised with constant values '
          ENDIF
       ENDIF
@@ -306,6 +302,7 @@ CONTAINS
    !!----------------------------------------------------------------------
    !!  Dummy module :                                     No passive tracer
    !!----------------------------------------------------------------------
+   IMPLICIT NONE
 CONTAINS
    SUBROUTINE trc_nam                      ! Empty routine   
    END SUBROUTINE trc_nam
