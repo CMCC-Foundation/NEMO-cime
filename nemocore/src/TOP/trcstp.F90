@@ -16,6 +16,8 @@ MODULE trcstp
    USE trc
    USE trctrp         ! passive tracers transport
    USE trcsms         ! passive tracers sources and sinks
+   USE trcbc          ! Tracers boundary condtions          ( trc_bc routine)
+   USE trcais         ! Antarctic Ice Sheet tracers         (trc_ais routine)
    USE trcwri
    USE trcrst
    USE trdtrc_oce
@@ -58,15 +60,18 @@ CONTAINS
       INTEGER, INTENT( in ) :: Kbb, Kmm, Krhs, Kaa ! time level indices
       !
       INTEGER ::   jk, jn   ! dummy loop indices
+      INTEGER ::   ibb      ! local time-level index
       REAL(wp)::   ztrai    ! local scalar
-      LOGICAL ::   ll_trcstat ! local logical
+      LOGICAL ::   ll_trcstat, ll_trcpis ! local logical
       CHARACTER (len=25) ::   charout   !
       !!-------------------------------------------------------------------
       !
       IF( ln_timing )   CALL timing_start('trc_stp')
       !
+      ibb = Kbb                     ! default "before" time-level index
       IF( l_1st_euler .OR. ln_top_euler ) THEN     ! at nittrc000
          rDt_trc =  rn_Dt           ! = rn_Dt (use or restarting with Euler time stepping)
+         ibb = Kmm                  ! time-level index used to substitute the "before" with the "now" time level
       ELSEIF( kt <= nittrc000 + 1 ) THEN                                     ! at nittrc000 or nittrc000+1 
          rDt_trc = 2. * rn_Dt       ! = 2 rn_Dt (leapfrog) 
       ENDIF
@@ -81,9 +86,14 @@ CONTAINS
          DO jk = 1, jpk
             cvol(:,:,jk) = e1e2t(:,:) * e3t(:,:,jk,Kmm) * tmask(:,:,jk)
          END DO
-         IF ( ll_trcstat .OR. kt == nitrst .OR. ( ln_check_mass .AND. kt == nitend )   &
-            & .OR. iom_use( "pno3tot" ) .OR. iom_use( "ppo4tot" ) .OR. iom_use( "psiltot" )   &
-            & .OR. iom_use( "palktot" ) .OR. iom_use( "pfertot" ) )                           &
+         IF( ln_pisces )  THEN
+            IF ( iom_use( "pno3tot" ) .OR. iom_use( "ppo4tot" ) .OR. iom_use( "psiltot" ) &
+               &  .OR. iom_use( "palktot" ) .OR. iom_use( "pfertot" ) ) &
+               & ll_trcpis = .TRUE.
+         ELSE
+            ll_trcpis = .FALSE.
+         ENDIF
+         IF ( ll_trcstat .OR. kt == nitrst .OR. ( ln_check_mass .AND. kt == nitend ) .OR. ll_trcpis ) &
             &     areatot = glob_sum( 'trcstp', cvol(:,:,:) )
       ENDIF
       !
@@ -100,9 +110,11 @@ CONTAINS
       CALL trc_rst_opn  ( kt )                            ! Open tracer restart file 
       IF( lrst_trc )  CALL trc_rst_cal  ( kt, 'WRITE' )   ! calendar
       CALL trc_wri      ( kt,      Kmm            )       ! output of passive tracers with iom I/O manager
-      CALL trc_sms      ( kt, Kbb, Kmm, Krhs      )       ! tracers: sinks and sources
+      IF( ln_trcbc .AND. lltrcbc ) CALL trc_bc  ( kt, Kmm, tr, Krhs )   ! tracers: surface and lateral Boundary Conditions 
+      IF( ln_trcais )              CALL trc_ais ( kt, Kmm, tr, Krhs )   ! tracers from Antarctic Ice Sheet (icb, isf) 
+      CALL trc_sms      ( kt, ibb, Kmm, Krhs      )       ! tracers: sinks and sources
 #if ! defined key_sed_off
-      CALL trc_trp      ( kt, Kbb, Kmm, Krhs, Kaa )       ! transport of passive tracers
+      CALL trc_trp      ( kt, ibb, Kmm, Krhs, Kaa )       ! transport of passive tracers
 #endif
            !
            ! Note passive tracers have been time-filtered in trc_trp but the time level
@@ -115,7 +127,6 @@ CONTAINS
          IF(lrxios) CALL iom_context_finalize(      cr_toprst_cxt          )
          IF(lwm) CALL FLUSH( numont )                     ! flush namelist output
       ENDIF
-      IF( lrst_trc )            CALL trc_rst_wri  ( kt, Kmm, Kaa, Kbb  )       ! write tracer restart file
       IF( lk_trdmxl_trc  )      CALL trd_mxl_trc  ( kt,      Kaa       )       ! trends: Mixed-layer
       !
       IF( ln_top_euler ) THEN 
@@ -124,6 +135,8 @@ CONTAINS
          ! "before" fields = "now" fields.
          tr(:,:,:,:,Kmm) = tr(:,:,:,:,Kaa)
       ENDIF
+      !
+      IF( lrst_trc ) CALL trc_rst_wri( kt, Kmm, Kaa, ibb )   ! write tracer restart file
       !
       IF (ll_trcstat) THEN
          ztrai = 0._wp                                                   !  content of all tracers
