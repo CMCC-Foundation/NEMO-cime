@@ -11,29 +11,7 @@
     <file_definition type="one_file" name="@expname@_@freq@_@startdate@_@enddate@" sync_freq="5d" min_digits="4">
       <file_group id="1ts" output_freq="1ts" output_level="10" enabled=".TRUE." sync_freq="1ts"/> <!-- 1 timestep files -->
       <file_group id="2h"  output_freq="2h"  output_level="10" enabled=".TRUE."/> <!-- 2h files -->
-
-      <file_group id="3h"  output_freq="3h"  sync_freq="1mo" output_level="10" enabled=".TRUE."> <!-- 3h files -->
-
-        <file id="file10" name_suffix="_grid_T" description="ocean T grid variables" >
-          <field field_ref="runoffs"      name="friver"      long_name="Water Flux into Sea Water From Rivers"      unit="kg m-2 s-1"  />
-          <field field_ref="qt"           name="hfds"        long_name="Downward Heat Flux at Sea Water Surface"    unit="W m-2"      />
-          <field field_ref="rnf_x_sst"    name="hfrunoffds"  long_name="Temperature Flux due to Runoff Expressed as Heat Flux into Sea Water" unit="W m-2"> (@rnf_x_sst * $cpocean) + (@ioff_x2o * $lfus) </field>
-          <field field_ref="swnet_x2o"    name="rsntds"      long_name="Net Downward Shortwave Radiation at Sea Water Surface"          unit="W m-2" />
-          <field field_ref="salt_x2o"     name="sfdsi"       long_name="Downward Sea Ice Basal Salt Flux" unit="kg m-2 s-1"/>
-          <field field_ref="empmr"        name="wfo"         long_name="Water Flux into Sea Water"        unit="kg m-2 s-1" />
-          <field field_ref="sst"  name="tos"  long_name="Sea Surface Temperature"  unit="degC" operation="instant"/>
-        </file>
-
-        <file id="file11" name_suffix="_grid_U" description="ocean U grid variables" >
-          <field field_ref="utau"         name="tauuo"   long_name="Surface Downward X Stress"  unit="N m-2" />
-        </file>
-
-        <file id="file12" name_suffix="_grid_V" description="ocean V grid variables" >
-          <field field_ref="vtau"         name="tauvo"   long_name="Surface Downward Y Stress"  unit="N m-2" />
-        </file>
-
-      </file_group>
-
+      <file_group id="3h"  output_freq="3h"  sync_freq="1mo" output_level="10" enabled=".TRUE."/> <!-- 3h files -->
       <file_group id="4h"  output_freq="4h"  output_level="10" enabled=".TRUE."/> <!-- 4h files -->
       <file_group id="6h"  output_freq="6h"  output_level="10" enabled=".TRUE."/> <!-- 6h files -->     
 
