@@ -77,6 +77,10 @@
           <field field_ref="hc2000"        name="hc2000" />
 
 	  <field field_ref="ice_cover" />
+          <field field_ref="heatc"        name="heatc" />
+          <field field_ref="saltc"        name="saltc" />
+          <field field_ref="taum"         name="taum"     />
+          <field field_ref="wspd"         name="windsp"   />
 
           <field field_ref="evap_x2o"     />
           <field field_ref="rain_x2o"     />
